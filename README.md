@@ -1,41 +1,53 @@
-# Network_Analyzer
+# Network_Analyzer.exe
 
-A standalone Windows network diagnostic tool. No installation required.
+A standalone Windows network diagnostic tool. No installation or Python required.
 
 ## How to Use
 
-1. Right-click **Network_Analyzer.exe**
-2. Select **Run as administrator**
-3. A terminal window will open and run the scan — this takes about 30–60 seconds
+1. Download **Network_Analyzer.exe**
+2. Right-click it and select **Run as administrator**
+3. A terminal window will open and run the scan — takes about 30–60 seconds
 4. When complete, your browser will automatically open with the full report
 
-## What It Does
+## Verify Integrity
 
-Scans your machine and produces a color-coded report covering:
+Before running, confirm the file has not been altered by checking its SHA256 hash.
 
-- Network interfaces and adapters
-- IP addresses, gateway, and routing
-- DNS servers and resolution
+Open Command Prompt and run:
+
+certutil -hashfile Network_Analyzer.exe SHA256
+
+**Expected hash:**
+
+d8917247bddfe604a5fbed8aa72926847eadbb6b7e67ad64f87f1d18a35ae8b5
+
+If the output matches — you're good. If it doesn't, do not run it.
+
+## What It Checks
+
+- Network interfaces and adapter states
+- IP addresses, gateway, and routing table
+- DNS servers and resolution speed
 - Connectivity and latency to global targets
-- Open ports and what's listening on them
-- Active connections and who they belong to
-- Devices on your local network (ARP)
-- Traceroute to Google and Cloudflare DNS
-- Firewall status
+- Open ports and what process is listening on them
+- Every active connection with remote IP ownership (org, ASN, country)
+- Devices visible on your local network
+- Traceroute to Google DNS and Cloudflare
+- Firewall profile status and active rule count
 
-Every remote IP in your connections includes a direct link to VirusTotal and AbuseIPDB so you can check them with one click.
+Every remote IP includes a direct link to VirusTotal and AbuseIPDB for one-click threat checks.
 
 ## Output Files
 
-Each run saves three files in the same folder as the exe:
+Saved in the same folder as the exe after each run:
 
-netcheck_YYYYMMDD_HHMMSS.log   <- text log
-netcheck_YYYYMMDD_HHMMSS.json  <- raw data
-netcheck_YYYYMMDD_HHMMSS.html  <- the report (also opens automatically)
+netcheck_YYYYMMDD_HHMMSS.log    <- text log
+netcheck_YYYYMMDD_HHMMSS.json   <- raw data
+netcheck_YYYYMMDD_HHMMSS.html   <- interactive report (opens automatically)
 
 ## Notes
 
-- **Must be run as administrator** or some results will be incomplete
+- Must be run as administrator or results will be incomplete
 - Does not modify any system settings
 - Does not send any data externally
-- The WHOIS lookups require an internet connection to identify remote IPs
+- Internet connection required for WHOIS lookups on remote IPs
